@@ -1,9 +1,11 @@
-# Rest Day 🌿
+# Rest Day 💜
 
 A tiny, kind, single-page app for logging rest days without guilt.
 One click guides you through a deep breath, then logs your rest day —
 no accounts, no streaks, no judgment. Everything stays in your browser's
 localStorage.
+
+**Live:** https://cdhamija.github.io/rest-day/
 
 ## Run it
 
