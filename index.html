@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rest Day — rest without guilt</title>
+  <meta name="description" content="A tiny, kind app for logging rest days without guilt." />
+  <meta name="theme-color" content="#F5F4FB" />
+
+  <!-- Social previews -->
+  <meta property="og:title" content="Rest Day — rest without guilt" />
+  <meta property="og:description" content="One click, one deep breath. Log a rest day without guilt — everything stays on your device." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>" />
+
+  <!-- Compiled Tailwind (npm run build:css) + motion styles -->
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-cloud font-body text-ink min-h-screen flex flex-col items-center antialiased selection:bg-frost">
+
+  <!-- Decorative soft blobs -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="blob absolute -top-24 -left-24 h-72 w-72 rounded-full bg-sky-light opacity-50"></div>
+    <div class="blob blob-slow absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-frost opacity-60"></div>
+  </div>
+
+  <noscript>
+    <p class="relative z-10 mx-auto mt-10 max-w-md rounded-blob bg-lilac px-7 py-6 text-center text-lg">
+      Rest Day needs JavaScript to remember your rest days — but the spirit of it works anywhere:
+      take the break. You're allowed.
+    </p>
+  </noscript>
+
+  <main class="relative z-10 w-full max-w-xl px-6 py-10 sm:py-16 flex-1 flex flex-col">
+
+    <!-- Header -->
+    <header class="text-center mb-10">
+      <h1 class="font-display text-5xl sm:text-6xl font-bold tracking-tight text-ink">
+        Rest&nbsp;Day
+      </h1>
+      <p class="mt-4 text-ink-light text-lg sm:text-xl leading-relaxed">
+        Rest is part of the plan, not a failure of it.
+      </p>
+    </header>
+
+    <!-- ================= HOME VIEW ================= -->
+    <section id="view-home" class="view flex-1 flex flex-col items-center justify-center text-center">
+
+      <p id="greeting" class="text-xl sm:text-2xl text-ink-light mb-10"></p>
+
+      <!-- Wrapper hosts the expanding "air" rings; the button clips its own ripple -->
+      <div id="skip-wrap" class="relative">
+        <button id="skip-btn" type="button"
+          class="skip-button group relative isolate overflow-hidden rounded-blob bg-violet px-14 py-9
+                 font-display text-2xl sm:text-3xl font-semibold text-white shadow-lg shadow-violet-light
+                 hover:bg-violet-deep hover:shadow-xl
+                 focus:outline-none focus-visible:ring-4 focus-visible:ring-sky focus-visible:ring-offset-4 focus-visible:ring-offset-cloud">
+          <span id="skip-label" class="skip-label relative z-10">I’m taking a break today</span>
+        </button>
+      </div>
+      <p id="breath-hint" class="mt-5 text-base sm:text-lg text-ink-light/80 italic">One click, one deep breath.</p>
+
+      <!-- Reassurance message, revealed after logging -->
+      <p id="reassurance" class="reassurance mt-8 min-h-[3.5rem] text-xl sm:text-2xl font-semibold text-violet-deep" aria-live="polite"></p>
+
+      <!-- Today's date, marked as a Rest Day once logged -->
+      <div id="today-badge" class="hidden mt-4 inline-flex flex-wrap items-center justify-center gap-3 rounded-full bg-white/70 px-7 py-4 shadow-sm">
+        <span class="rounded-full bg-violet px-4 py-1.5 font-display text-sm sm:text-base font-semibold uppercase tracking-widest text-white">
+          Rest&nbsp;Day
+        </span>
+        <span id="today-badge-date" class="text-lg sm:text-xl text-ink"></span>
+      </div>
+
+      <!-- Floating hearts land here -->
+      <div id="heart-stage" aria-hidden="true" class="pointer-events-none relative h-0 w-full"></div>
+    </section>
+
+    <!-- ================= REPORT VIEW ================= -->
+    <section id="view-report" class="view hidden flex-1 flex-col">
+
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-center mb-8">Your Grace Report</h2>
+
+      <!-- Empathetic summary -->
+      <div id="report-message"
+           class="rounded-blob bg-lilac px-8 py-7 text-lg sm:text-xl leading-relaxed shadow-sm mb-7">
+      </div>
+
+      <!-- History list -->
+      <div id="history-wrap" class="mb-7">
+        <h3 class="font-display text-base font-semibold uppercase tracking-widest text-ink-light mb-4 px-1">
+          Days you honored rest
+        </h3>
+        <ul id="history-list" class="space-y-2.5"></ul>
+      </div>
+
+      <!-- Gentle nudge -->
+      <div id="nudge"
+           class="rounded-blob bg-sky-light/60 px-8 py-7 text-lg sm:text-xl leading-relaxed mb-9">
+      </div>
+
+      <!-- Fresh start -->
+      <div id="fresh-wrap" class="relative text-center mb-4">
+        <button id="clear-btn" type="button"
+          class="fresh-btn group inline-flex items-center gap-2.5 rounded-full bg-sky-deep px-9 py-4 sm:px-10 sm:py-5
+                 font-display text-lg sm:text-xl font-semibold text-white shadow-md
+                 transition-all duration-300 ease-out
+                 hover:bg-sky hover:shadow-lg hover:-translate-y-0.5
+                 focus:outline-none focus-visible:ring-4 focus-visible:ring-violet-light focus-visible:ring-offset-4 focus-visible:ring-offset-cloud
+                 active:translate-y-0 active:scale-[0.98]">
+          <span class="text-xl transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-125" aria-hidden="true">🌙</span>
+          Begin a fresh chapter
+        </button>
+        <p class="mt-3 text-sm sm:text-base text-ink-light/80 italic">
+          Nothing that mattered gets erased — every rest still counted.
+        </p>
+
+        <div id="clear-confirm" class="confirm-card hidden mt-5 rounded-blob bg-lilac px-8 py-7 text-base sm:text-lg leading-relaxed shadow-sm">
+          <p class="mb-5">
+            Ready to turn the page? This history did its job — it held space for you.
+          </p>
+          <div class="flex items-center justify-center gap-3">
+            <button id="clear-yes"
+              class="rounded-full bg-violet px-6 py-3 font-display text-base sm:text-lg font-semibold text-white
+                     transition-all duration-300 hover:bg-violet-deep hover:-translate-y-0.5
+                     focus:outline-none focus-visible:ring-2 focus-visible:ring-sky">
+              Yes — turn the page ✨
+            </button>
+            <button id="clear-no"
+              class="rounded-full px-6 py-3 font-display text-base sm:text-lg font-semibold text-ink-light
+                     transition-colors hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-sky">
+              Not yet
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW TOGGLE ================= -->
+    <nav class="mt-10 flex justify-center">
+      <div class="inline-flex rounded-full bg-lilac p-1.5 shadow-inner" role="tablist" aria-label="Views">
+        <button id="tab-home" role="tab" aria-selected="true" data-view="home"
+          class="tab-btn rounded-full px-7 py-3 font-display text-base sm:text-lg font-semibold transition-all duration-300">
+          Today
+        </button>
+        <button id="tab-report" role="tab" aria-selected="false" data-view="report"
+          class="tab-btn rounded-full px-7 py-3 font-display text-base sm:text-lg font-semibold transition-all duration-300">
+          Grace&nbsp;Report
+        </button>
+      </div>
+    </nav>
+
+    <footer class="mt-8 text-center text-sm text-ink-light/70">
+      Everything stays on this device. No accounts, no streaks, no judgment.
+    </footer>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

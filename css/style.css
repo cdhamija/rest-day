@@ -1,0 +1,146 @@
+/* ---------------------------------------------------------
+   Rest Day — animations & soft touches
+   (Tailwind handles layout/color; this file is motion only)
+   --------------------------------------------------------- */
+
+/* Slow ambient drift for the background blobs */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(18px, -14px) scale(1.06); }
+}
+.blob      { animation: drift 14s ease-in-out infinite; }
+.blob-slow { animation-duration: 22s; }
+
+/* Soft ripple emitted from the skip button on click */
+.ripple {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: ripple 700ms ease-out forwards;
+  pointer-events: none;
+}
+@keyframes ripple {
+  to { transform: scale(5); opacity: 0; }
+}
+
+/* Reassurance text fades in warmly */
+.reassurance {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+.reassurance.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hearts that float up and dissolve after logging a rest day */
+.heart {
+  position: absolute;
+  bottom: 0;
+  font-size: 1.4rem;
+  opacity: 0;
+  animation: float-up 1.8s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes float-up {
+  0%   { opacity: 0; transform: translateY(0)      scale(0.6); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-110px) scale(1.15) rotate(8deg); }
+}
+
+/* Gentle breathing pulse on the skip button while idle
+   (box-shadow only — transform is reserved for the breath sequence) */
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 10px 30px -8px rgba(155, 140, 217, 0.55); }
+  50%      { box-shadow: 0 14px 38px -6px rgba(155, 140, 217, 0.8); }
+}
+.skip-button {
+  animation: breathe 4.5s ease-in-out infinite;
+  transition: transform 300ms ease-out, background-color 300ms ease, box-shadow 300ms ease;
+}
+.skip-button:hover  { transform: translateY(-2px); }
+.skip-button:active { transform: translateY(0) scale(0.98); }
+
+/* ----- The deep-breath sequence -----
+   Inhale: the button slowly fills with air. Exhale: it settles back.
+   Long eased transforms make the click feel like one full breath. */
+.skip-button.inhale {
+  transform: scale(1.14) !important;
+  transition: transform 2800ms cubic-bezier(0.37, 0, 0.63, 1) !important;
+  background-color: #7C6BC4;
+}
+.skip-button.exhale {
+  transform: scale(1) !important;
+  transition: transform 3400ms cubic-bezier(0.37, 0, 0.63, 1) !important;
+}
+
+/* Rings of fresh air that drift outward from the button */
+.breath-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 2.5rem;
+  border: 2px solid rgba(143, 174, 220, 0.65);
+  transform: scale(1);
+  opacity: 0;
+  animation: ring-drift 3s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes ring-drift {
+  0%   { transform: scale(1);    opacity: 0.7; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* Button label crossfades between breath cues */
+.skip-label {
+  display: inline-block;
+  transition: opacity 350ms ease;
+}
+.skip-label.fading { opacity: 0; }
+
+/* Hint under the button breathes along, slowly */
+@keyframes hint-sway { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+#breath-hint { animation: hint-sway 4.5s ease-in-out infinite; }
+
+/* "Begin a fresh chapter" glows softly, like moonlight */
+@keyframes fresh-glow {
+  0%, 100% { box-shadow: 0 6px 18px -6px rgba(92, 127, 192, 0.5); }
+  50%      { box-shadow: 0 10px 28px -4px rgba(92, 127, 192, 0.75); }
+}
+.fresh-btn { animation: fresh-glow 4.5s ease-in-out infinite; }
+
+/* Confirmation card eases in rather than popping */
+.confirm-card:not(.hidden) { animation: viewfade 350ms ease; }
+
+/* Today's Rest Day badge settles in once the day is marked */
+#today-badge:not(.hidden) { animation: viewfade 450ms ease; }
+
+/* History rows ease in when the report opens */
+.history-item {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: settle 450ms ease forwards;
+}
+@keyframes settle {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* View cross-fade */
+.view { animation: viewfade 350ms ease; }
+@keyframes viewfade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .blob-slow, .skip-button, .heart, .ripple,
+  .history-item, .view, #breath-hint, .fresh-btn, .confirm-card,
+  #today-badge {
+    animation: none !important;
+  }
+  .reassurance, .skip-button, .skip-label { transition: none !important; }
+  .history-item { opacity: 1; transform: none; }
+  .breath-ring { display: none; }
+}

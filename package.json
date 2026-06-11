@@ -1,0 +1,14 @@
+{
+  "name": "rest-day",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny, kind app for logging rest days without guilt.",
+  "scripts": {
+    "build:css": "tailwindcss -i src/input.css -o css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i src/input.css -o css/tailwind.css --watch",
+    "start": "node serve.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}
